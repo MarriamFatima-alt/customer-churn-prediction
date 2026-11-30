@@ -8,7 +8,7 @@ An end-to-end machine learning project that predicts whether a telecom customer 
 
 ## 1. Dataset
 
-- **Source:** Telco Customer Churn (Kaggle)
+- **Source:** [Telco Customer Churn (Kaggle)](https://www.kaggle.com/datasets/blastchar/telco-customer-churn)
 - **Size:** 7,043 rows and 21 columns
 - **Target:** `Churn` (Yes = 1, No = 0)
 - **Class balance:** 5,174 stayed and 1,869 churned (about 26.5% churn), so the data is imbalanced.
@@ -17,7 +17,7 @@ An end-to-end machine learning project that predicts whether a telecom customer 
 ## 2. Workflow
 
 1. **Data loading:** loaded the CSV with Pandas.
-2. **Cleaning:** `TotalCharges` had 11 blank values (customers with tenure 0), converted to numeric and filled with 0. Removed duplicates and dropped `customerID`.
+2. **Cleaning:** `TotalCharges` had 11 blank values (customers with tenure 0), converted to numeric and filled with 0. No duplicate rows were found (drop_duplicates applied as a safety step) and dropped `customerID`.
 3. **Feature engineering:** created `AvgMonthlySpend`, `TenureGroup`, `NumServices` and `HasFamily`.
 4. **Encoding:** one-hot encoding on categorical columns.
 5. **Train/test split:** 80/20 with stratification (5,634 train, 1,409 test).
@@ -69,7 +69,7 @@ The **Tuned Random Forest** was selected as the final model because it had the h
 
 **Top features:** tenure (0.192), TotalCharges (0.160), MonthlyCharges (0.125), InternetService_Fiber optic (0.097), PaymentMethod_Electronic check (0.069).
 
-Customers with short tenure, high monthly charges, fiber optic internet and electronic check payments are the most likely to churn.
+Feature importance shows which features the model relies on most, but not the direction of the effect. Tenure and billing charges are the most influential features, followed by internet service type and payment method.
 
 ## 5. Limitations
 
