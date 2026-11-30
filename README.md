@@ -37,7 +37,7 @@ Best parameters found:
 - **Random Forest:** n_estimators=100, max_depth=10, min_samples_split=2, min_samples_leaf=4
 - **Gradient Boosting:** n_estimators=200, learning_rate=0.1, max_depth=3, subsample=0.8
 
-The **Tuned Random Forest** was selected as the final model because it had the highest test F1 score and the highest ROC-AUC.
+The **Tuned Random Forest** was selected as the final model because it had the highest test F1 score among all trained and tuned models.
 
 ## 4. Results
 
